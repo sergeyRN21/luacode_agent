@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+*.log
+.env
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node
+web/node_modules/
+web/dist/
+
+# Docker
+*.pid
+
+# Test results
+.pytest_cache/
+coverage/
+*.cover
+results.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Agent logs
+agent.log

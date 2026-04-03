@@ -1,0 +1,46 @@
+# LocalScript Configuration
+
+# Модель
+model:
+  # Локальная модель (для продакшена)
+  local:
+    provider: ollama
+    model: qwen2.5-coder:7b
+    base_url: http://localhost:11434/v1
+    api_key: ollama  # Ollama не требует ключа
+  
+  # Облачная модель (для разработки/тестов)
+  cloud:
+    provider: openrouter
+    model: qwen/qwen2.5-coder-32b-instruct
+    base_url: https://openrouter.ai/api/v1
+    temperature: 0.3  # Ниже для более детерминированного кода
+
+# Валидация
+validation:
+  max_retries: 3  # Максимум попыток исправления
+  syntax_check: true  # Проверка синтаксиса через luac
+  semantic_check: true  # Семантический анализ
+  quality_threshold: 60  # Минимальный порог качества
+
+# Агент
+agent:
+  system_prompt: default  # Или путь к кастомному промпту
+  tools:
+    - generate_lua_code
+    - validate_lua_code
+    - get_lua_best_practices
+  checkpointer: memory  # InMemorySaver
+
+# API сервер
+server:
+  host: 0.0.0.0
+  port: 8000
+  reload: true
+  log_level: info
+
+# Логирование
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: agent.log
